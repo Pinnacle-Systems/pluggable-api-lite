@@ -17,3 +17,53 @@ bomItems:
   owner: PSSBSA
   table: BOMINT
   schema: bom-items.yaml
+
+salesRegister:
+  owner: PSSBSA
+  table: SALESREGISTER
+  schema: sales-register.yaml
+
+dailyProduction:
+  owner: PSSBSA
+  table: DAILYPRODCTIONVIEW
+  schema: daily-production.yaml
+
+rejectionReasons:
+  owner: PSSBSA
+  table: REJANDREASONDET
+  schema: rejection-reasons.yaml
+
+cuttingProduction:
+  owner: PSSBSA
+  table: CUTPRODDET
+  schema: cutting-production.yaml
+
+packingList:
+  owner: PSSBSA
+  table: PACKINGLISTREG
+  schema: packing-list.yaml
+
+fabricStatus:
+  owner: PSSBSA
+  table: FABRICSTATUSREPORT
+  schema: fabric-status.yaml
+
+buyerPODetails:
+  owner: PSSBSA
+  table: BUYERPODET
+  schema: buyer-po-details.yaml
+
+ordersInHand:
+  owner: PSSBSA
+  table: ORDERSINHAND
+  schema: orders-in-hand.yaml
+
+yarnFabricPurchaseGrnPending:
+  owner: PSSBSA
+  table: YFPURGRNPENDREG
+  schema: yarn-fabric-purchase-grn-pending.yaml
+
+yarnFabricPurchaseRegister:
+  owner: PSSBSA
+  table: YFPURREG
+  schema: yarn-fabric-purchase-register.yaml

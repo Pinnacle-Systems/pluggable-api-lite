@@ -1,0 +1,20 @@
+# Read-only projection of PSSBSA.DAILYPRODCTIONVIEW.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  DOCID: { column: DOCID, type: string }
+  DOCDATE: { column: DOCDATE, type: date }
+  ORDERNO: { column: ORDERNO, type: string }
+  COMPCODE: { column: COMPCODE, type: string }
+  LINENAME: { column: LINENAME, type: string }
+  GRNQTY: { column: GRNQTY, type: decimal }
+  LINENO: { column: LINENO, type: integer }
+  TPROCESSNAME: { column: TPROCESSNAME, type: string }
+  SNO: { column: SNO, type: decimal }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - DOCDATE
+    - ORDERNO
+    - COMPCODE

@@ -1,0 +1,29 @@
+# Read-only projection of PSSBSA.SALESREGISTER.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  INVDATE: { column: INVDATE, type: date }
+  INVNO: { column: INVNO, type: string }
+  COMPCODE: { column: COMPCODE, type: string }
+  BUYERCODE: { column: BUYERCODE, type: string }
+  BPONO: { column: BPONO, type: string }
+  STYLEREFNO: { column: STYLEREFNO, type: string }
+  IONO: { column: IONO, type: string }
+  COLORNAME: { column: COLORNAME, type: string }
+  SHIPQTY: { column: SHIPQTY, type: integer }
+  CURRENCY: { column: CURRENCY, type: string }
+  CONVVALUE: { column: CONVVALUE, type: decimal }
+  SHIPVALUE: { column: SHIPVALUE, type: decimal }
+  GTBUYERMASTID: { column: GTBUYERMASTID, type: integer }
+  GTCOMPMASTID: { column: GTCOMPMASTID, type: integer }
+  AFTDISAMT: { column: AFTDISAMT, type: decimal }
+  NETAMOUNT: { column: NETAMOUNT, type: decimal }
+  RA: { column: RA, type: string }
+  TALLYVHNO: { column: TALLYVHNO, type: string }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - INVDATE
+    - INVNO
+    - BUYERCODE

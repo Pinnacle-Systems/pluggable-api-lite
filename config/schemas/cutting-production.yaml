@@ -1,0 +1,18 @@
+# Read-only projection of PSSBSA.CUTPRODDET.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  DOCDATE: { column: DOCDATE, type: date }
+  BUYERCODE: { column: BUYERCODE, type: string }
+  STYLE: { column: STYLE, type: string }
+  ORDERNO: { column: ORDERNO, type: string }
+  COLOR: { column: COLOR, type: string }
+  SIZENAME: { column: SIZENAME, type: string }
+  PRODQTY: { column: PRODQTY, type: decimal }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - DOCDATE
+    - ORDERNO
+    - BUYERCODE
