@@ -1,0 +1,35 @@
+# Read-only projection of PSSBSA.FABRICSTATUSREPORT.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  COMPCODE1: { column: COMPCODE1, type: string }
+  BUYER: { column: BUYER, type: string }
+  STYLEREFNO: { column: STYLEREFNO, type: string }
+  SC: { column: SC, type: string }
+  BPONO: { column: BPONO, type: string }
+  BDELMONTH: { column: BDELMONTH, type: string }
+  ORDERNO: { column: ORDERNO, type: string }
+  FABRICDESC: { column: FABRICDESC, type: string }
+  PORCOLOR: { column: PORCOLOR, type: string }
+  REQQTY: { column: REQQTY, type: decimal }
+  PLANQQTY: { column: PLANQQTY, type: decimal }
+  ADDIQQTY: { column: ADDIQQTY, type: decimal }
+  SHORTQQTY: { column: SHORTQQTY, type: decimal }
+  INHOUSEDQTY: { column: INHOUSEDQTY, type: decimal }
+  TRANSTYPE: { column: TRANSTYPE, type: string }
+  DOCDATE1: { column: DOCDATE1, type: string }
+  BALQTY: { column: BALQTY, type: decimal }
+  REPROQTY: { column: REPROQTY, type: decimal }
+  STATGE: { column: STATGE, type: string }
+  REQRELDT: { column: REQRELDT, type: string }
+  YEDT: { column: YEDT, type: string }
+  FET: { column: FET, type: string }
+  TARELDT: { column: TARELDT, type: string }
+  FETVSINDT: { column: FETVSINDT, type: integer }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - ORDERNO
+    - BPONO
+    - STYLEREFNO

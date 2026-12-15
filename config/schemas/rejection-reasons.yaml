@@ -1,0 +1,18 @@
+# Read-only projection of PSSBSA.REJANDREASONDET.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  COMPCODE: { column: COMPCODE, type: string }
+  REASON: { column: REASON, type: string }
+  QTY: { column: QTY, type: integer }
+  DOCDATE: { column: DOCDATE, type: date }
+  ORDERNO: { column: ORDERNO, type: string }
+  BUYERCODE: { column: BUYERCODE, type: string }
+  LINENAME: { column: LINENAME, type: string }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - DOCDATE
+    - ORDERNO
+    - BUYERCODE

@@ -1,0 +1,18 @@
+# Read-only projection of PSSBSA.ORDERSINHAND.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  BUYER: { column: BUYER, type: string }
+  ORDERNO: { column: ORDERNO, type: string }
+  COMPCODE: { column: COMPCODE, type: string }
+  ORDERPACKTYPE: { column: ORDERPACKTYPE, type: string }
+  CURRENCY: { column: CURRENCY, type: string }
+  FINYR: { column: FINYR, type: string }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - BUYER
+    - ORDERNO
+    - COMPCODE
+    - FINYR

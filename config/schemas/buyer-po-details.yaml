@@ -1,0 +1,61 @@
+# Read-only projection of PSSBSA.BUYERPODET.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  COMPCODE: { column: COMPCODE, type: string }
+  FABTYPE: { column: FABTYPE, type: string }
+  BUYERPONO: { column: BUYERPONO, type: string }
+  BUYERPODATE: { column: BUYERPODATE, type: date }
+  GTBUYERMASTID: { column: GTBUYERMASTID, type: integer }
+  BUYER: { column: BUYER, type: string }
+  GTSTYLEGROUPMASTID: { column: GTSTYLEGROUPMASTID, type: integer }
+  STYLEGROUP: { column: STYLEGROUP, type: string }
+  INDSTYLEREFNO: { column: INDSTYLEREFNO, type: string }
+  GTSTYLEITEMMASTID: { column: GTSTYLEITEMMASTID, type: integer }
+  STYLEITEM: { column: STYLEITEM, type: string }
+  ORDERUOM: { column: ORDERUOM, type: string }
+  GTORDPACKTYPEID: { column: GTORDPACKTYPEID, type: integer }
+  ORDERPACKTYPE: { column: ORDERPACKTYPE, type: string }
+  COMBO: { column: COMBO, type: string }
+  COLOR: { column: COLOR, type: string }
+  SIZES: { column: SIZES, type: string }
+  ASSORTQTY: { column: ASSORTQTY, type: decimal }
+  SHIPQTY: { column: SHIPQTY, type: decimal }
+  GTBUYERPOID: { column: GTBUYERPOID, type: integer }
+  GTBUYERPOSTYLECOMBODETID: { column: GTBUYERPOSTYLECOMBODETID, type: integer }
+  GTBUYERPOSTYLEDETID: { column: GTBUYERPOSTYLEDETID, type: integer }
+  GTBUYERPOSTYLEDETROW: { column: GTBUYERPOSTYLEDETROW, type: integer }
+  AORDQRT: { column: AORDQRT, type: integer }
+  BALORDQTY: { column: BALORDQTY, type: decimal }
+  RATIO: { column: RATIO, type: decimal }
+  RYN: { column: RYN, type: string }
+  ITEMQTY: { column: ITEMQTY, type: integer }
+  PACKCOLORQTY: { column: PACKCOLORQTY, type: integer }
+  DOCDATE: { column: DOCDATE, type: date }
+  DOCID: { column: DOCID, type: string }
+  VERSIONID: { column: VERSIONID, type: string }
+  SIZETEMP: { column: SIZETEMP, type: string }
+  COLRATIO: { column: COLRATIO, type: decimal }
+  APPROVALSTATUS: { column: APPROVALSTATUS, type: string }
+  STYLEREFNO: { column: STYLEREFNO, type: string }
+  POTYPE: { column: POTYPE, type: string }
+  BUYERAMOUNT: { column: BUYERAMOUNT, type: decimal }
+  DSTATUS: { column: DSTATUS, type: string }
+  BUYERDELDATE: { column: BUYERDELDATE, type: date }
+  GTSEASONMASTID: { column: GTSEASONMASTID, type: integer }
+  SEASON: { column: SEASON, type: string }
+  CREATED_BY: { column: CREATED_BY, type: string }
+  CREATED_ON: { column: CREATED_ON, type: date }
+  BUYERPRICE: { column: BUYERPRICE, type: decimal }
+  CONVALUE: { column: CONVALUE, type: decimal }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - COMPCODE
+    - BUYERPONO
+    - BUYERPODATE
+    - BUYER
+    - STYLEREFNO
+    - DOCID
+    - DOCDATE

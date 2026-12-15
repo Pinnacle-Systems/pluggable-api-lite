@@ -388,7 +388,12 @@ test('unknown models are rejected', async () => {
 
 test('the shipped PSSBSA config loads with exact identifier case and list-only policy', () => {
   const { models: shipped } = loadConfig('config', env);
-  assert.deepEqual([...shipped.keys()], ['orderAllowanceDetails', 'fabricEntries', 'cmtEntries', 'bomItems']);
+  assert.deepEqual([...shipped.keys()], [
+    'orderAllowanceDetails', 'fabricEntries', 'cmtEntries', 'bomItems',
+    'salesRegister', 'dailyProduction', 'rejectionReasons', 'cuttingProduction',
+    'packingList', 'fabricStatus', 'buyerPODetails', 'ordersInHand',
+    'yarnFabricPurchaseGrnPending', 'yarnFabricPurchaseRegister',
+  ]);
   for (const model of shipped.values()) {
     assert.equal(model.owner, 'PSSBSA');
     assert.equal(model.list, true);
@@ -407,6 +412,56 @@ test('the shipped PSSBSA config loads with exact identifier case and list-only p
   assert.match(text, /from "PSSBSA"\."CMTINT"/);
   assert.match(text, /"SR NO" as "SR NO"/);
   assert.throws(() => real.buildGetQuery('cmtEntries', '1'), { status: 404 });
+});
+
+test('the ten report views use exact columns, metadata types and list-only policy', () => {
+  const { models } = loadConfig('config', env);
+  const expected = [
+    ['salesRegister', 'SALESREGISTER', 18],
+    ['dailyProduction', 'DAILYPRODCTIONVIEW', 9],
+    ['rejectionReasons', 'REJANDREASONDET', 7],
+    ['cuttingProduction', 'CUTPRODDET', 7],
+    ['packingList', 'PACKINGLISTREG', 47],
+    ['fabricStatus', 'FABRICSTATUSREPORT', 24],
+    ['buyerPODetails', 'BUYERPODET', 46],
+    ['ordersInHand', 'ORDERSINHAND', 6],
+    ['yarnFabricPurchaseGrnPending', 'YFPURGRNPENDREG', 62],
+    ['yarnFabricPurchaseRegister', 'YFPURREG', 62],
+  ];
+  const real = createReadEngine(db, models);
+  const counts = { string: 0, decimal: 0, integer: 0, date: 0 };
+  for (const [name, table, count] of expected) {
+    const model = models.get(name);
+    assert.equal(model.owner, 'PSSBSA');
+    assert.equal(model.table, table);
+    assert.equal(model.list, true);
+    assert.equal(model.get, false);
+    assert.equal(model.primaryKey, undefined);
+    assert.equal(Object.keys(model.fields).length, count);
+    for (const [name, field] of Object.entries(model.fields)) {
+      assert.equal(field.column, name);
+      counts[field.type]++;
+    }
+    const { sql: query } = sql(real.buildListQuery(name, { page: 1, limit: 5 }));
+    assert.ok(query.includes(`from "PSSBSA"."${table}"`));
+    assert.doesNotMatch(query, /order by/i);
+    assert.throws(() => real.buildGetQuery(name, '1'), { status: 404 });
+  }
+  assert.deepEqual(counts, { string: 152, decimal: 83, integer: 40, date: 13 });
+  const fabric = models.get('fabricStatus');
+  for (const name of ['DOCDATE1', 'REQRELDT', 'YEDT', 'FET', 'TARELDT']) {
+    assert.equal(fabric.fields[name].type, 'string');
+  }
+  assert.equal(fabric.fields.FETVSINDT.type, 'integer');
+  assert.equal(models.get('dailyProduction').fields.SNO.type, 'decimal');
+  assert.equal(models.get('salesRegister').fields.INVDATE.type, 'date');
+  assert.equal(models.get('salesRegister').fields.SHIPQTY.type, 'integer');
+  assert.equal(models.get('cuttingProduction').fields.STYLE.column, 'STYLE');
+  const { sql: cuttingQuery } = sql(real.buildListQuery('cuttingProduction', {
+    page: 1, limit: 5, DOCDATE: '2026-12-01',
+  }));
+  assert.match(cuttingQuery, /"STYLE" as "STYLE"/);
+  assert.match(cuttingQuery, /TRUNC\("DOCDATE"\)/);
 });
 
 test('HTTP: API key, validation and error envelope', async () => {

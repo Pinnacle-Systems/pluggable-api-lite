@@ -1,0 +1,77 @@
+# Read-only projection of PSSBSA.YFPURREG.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  GTPOID: { column: GTPOID, type: integer }
+  GTPODETID: { column: GTPODETID, type: integer }
+  COMPCODE: { column: COMPCODE, type: string }
+  COMPNAME: { column: COMPNAME, type: string }
+  DOCID: { column: DOCID, type: string }
+  DOCDATE: { column: DOCDATE, type: date }
+  PAYTERM: { column: PAYTERM, type: string }
+  DUEDATE: { column: DUEDATE, type: date }
+  FINYR: { column: FINYR, type: string }
+  TAXTEMP: { column: TAXTEMP, type: string }
+  SUPPLIER: { column: SUPPLIER, type: string }
+  SUPPTYPE: { column: SUPPTYPE, type: string }
+  PTRANSACTION: { column: PTRANSACTION, type: string }
+  TTYPE: { column: TTYPE, type: string }
+  APPROVALSTATUS: { column: APPROVALSTATUS, type: string }
+  GROSSAMOUNT: { column: GROSSAMOUNT, type: decimal }
+  TOTALQTY: { column: TOTALQTY, type: decimal }
+  NETAMOUNT: { column: NETAMOUNT, type: decimal }
+  AMTINWORDS: { column: AMTINWORDS, type: string }
+  YARNID: { column: YARNID, type: string }
+  FABRICID: { column: FABRICID, type: string }
+  ARTICLEID: { column: ARTICLEID, type: string }
+  COLORNAME: { column: COLORNAME, type: string }
+  UNITNAME: { column: UNITNAME, type: string }
+  BUYERCODE: { column: BUYERCODE, type: string }
+  PROCESSNAME: { column: PROCESSNAME, type: string }
+  ORDERNO: { column: ORDERNO, type: string }
+  POTYPE: { column: POTYPE, type: string }
+  TRANSTYPE: { column: TRANSTYPE, type: string }
+  NOOFBAGS: { column: NOOFBAGS, type: integer }
+  BALQTY: { column: BALQTY, type: decimal }
+  APOQTY: { column: APOQTY, type: decimal }
+  REQNO: { column: REQNO, type: string }
+  BUDQTY: { column: BUDQTY, type: decimal }
+  BUDPRICE: { column: BUDPRICE, type: decimal }
+  BAGWT: { column: BAGWT, type: decimal }
+  POQTY: { column: POQTY, type: decimal }
+  PRICE: { column: PRICE, type: decimal }
+  AMOUNT: { column: AMOUNT, type: decimal }
+  GRNQTY: { column: GRNQTY, type: decimal }
+  EXCESSQTY: { column: EXCESSQTY, type: decimal }
+  RETQTY: { column: RETQTY, type: decimal }
+  CANQTY: { column: CANQTY, type: decimal }
+  SCQTY: { column: SCQTY, type: decimal }
+  BILLQTY: { column: BILLQTY, type: decimal }
+  INBALQTY: { column: INBALQTY, type: decimal }
+  CANBALQTY: { column: CANBALQTY, type: decimal }
+  SCBALQTY: { column: SCBALQTY, type: decimal }
+  RETBALQTY: { column: RETBALQTY, type: decimal }
+  BILLBALQTY: { column: BILLBALQTY, type: decimal }
+  DETAILID: { column: DETAILID, type: integer }
+  GTAXAMOUNT: { column: GTAXAMOUNT, type: decimal }
+  TAXVALUE: { column: TAXVALUE, type: decimal }
+  TAXAMT: { column: TAXAMT, type: decimal }
+  LOTNO: { column: LOTNO, type: string }
+  SHADEREFNO: { column: SHADEREFNO, type: string }
+  TAX: { column: TAX, type: integer }
+  DESIGN: { column: DESIGN, type: string }
+  FDIA: { column: FDIA, type: string }
+  KDIA: { column: KDIA, type: string }
+  DPROCESS: { column: DPROCESS, type: string }
+  TOTALGRNQTY: { column: TOTALGRNQTY, type: decimal }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - COMPCODE
+    - DOCID
+    - DOCDATE
+    - SUPPLIER
+    - BUYERCODE
+    - ORDERNO
+    - FINYR

@@ -1,0 +1,59 @@
+# Read-only projection of PSSBSA.PACKINGLISTREG.
+# Types based on Oracle ALL_TAB_COLUMNS metadata. No verified unique key.
+fields:
+  GTPRODPENTRYID: { column: GTPRODPENTRYID, type: integer }
+  GTPRODPCTNDETID: { column: GTPRODPCTNDETID, type: integer }
+  GTPRODPCTNDETROW: { column: GTPRODPCTNDETROW, type: integer }
+  GTPRODPENTRYDETID: { column: GTPRODPENTRYDETID, type: integer }
+  GTPRODPENTRYDETROW: { column: GTPRODPENTRYDETROW, type: integer }
+  COMPCODE: { column: COMPCODE, type: string }
+  DOCDATE: { column: DOCDATE, type: date }
+  DOCID: { column: DOCID, type: string }
+  DOCTIME: { column: DOCTIME, type: string }
+  ORDERNO: { column: ORDERNO, type: string }
+  BPONO1: { column: BPONO1, type: string }
+  BPOQTY1: { column: BPOQTY1, type: integer }
+  SHIPTYP: { column: SHIPTYP, type: string }
+  GTBUYERMASTID: { column: GTBUYERMASTID, type: integer }
+  BUYERCODE: { column: BUYERCODE, type: string }
+  BUYERNAME: { column: BUYERNAME, type: string }
+  EMPNAME: { column: EMPNAME, type: string }
+  SCTN: { column: SCTN, type: integer }
+  ECTN: { column: ECTN, type: integer }
+  NOCTN: { column: NOCTN, type: integer }
+  MEASUREMENT: { column: MEASUREMENT, type: string }
+  COLOR: { column: COLOR, type: string }
+  COMBO: { column: COMBO, type: string }
+  SIZES: { column: SIZES, type: string }
+  CUOM: { column: CUOM, type: string }
+  AQTY: { column: AQTY, type: integer }
+  SQTY: { column: SQTY, type: decimal }
+  BALTOSHIP: { column: BALTOSHIP, type: decimal }
+  STYLENAME: { column: STYLENAME, type: string }
+  GROSSWT: { column: GROSSWT, type: decimal }
+  TOTGROSSWT: { column: TOTGROSSWT, type: decimal }
+  NETWT: { column: NETWT, type: decimal }
+  VERSIONID: { column: VERSIONID, type: string }
+  HSNCODE: { column: HSNCODE, type: string }
+  STYLEDESC: { column: STYLEDESC, type: string }
+  SCONTENT: { column: SCONTENT, type: string }
+  COLORREFNO: { column: COLORREFNO, type: string }
+  BUYERPRICE: { column: BUYERPRICE, type: decimal }
+  STYLEREFNO: { column: STYLEREFNO, type: string }
+  PRE: { column: PRE, type: string }
+  ORDERQTY: { column: ORDERQTY, type: integer }
+  PACKQTY: { column: PACKQTY, type: decimal }
+  MWT: { column: MWT, type: decimal }
+  FINYR: { column: FINYR, type: string }
+  CONVALUE: { column: CONVALUE, type: decimal }
+  CURRENCY: { column: CURRENCY, type: string }
+  HSNNO: { column: HSNNO, type: string }
+
+policy:
+  list: true
+  get: false
+  filters:
+    - DOCDATE
+    - ORDERNO
+    - BUYERCODE
+    - DOCID
