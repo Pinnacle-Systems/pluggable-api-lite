@@ -421,7 +421,7 @@ test('the ten report views use exact columns, metadata types and list-only polic
     ['dailyProduction', 'DAILYPRODCTIONVIEW', 9],
     ['rejectionReasons', 'REJANDREASONDET', 7],
     ['cuttingProduction', 'CUTPRODDET', 7],
-    ['packingList', 'PACKINGLISTREG', 47],
+    ['packingList', 'PACKINGLISTREG', 43],
     ['fabricStatus', 'FABRICSTATUSREPORT', 24],
     ['buyerPODetails', 'BUYERPODET', 46],
     ['ordersInHand', 'ORDERSINHAND', 6],
@@ -447,7 +447,15 @@ test('the ten report views use exact columns, metadata types and list-only polic
     assert.doesNotMatch(query, /order by/i);
     assert.throws(() => real.buildGetQuery(name, '1'), { status: 404 });
   }
-  assert.deepEqual(counts, { string: 152, decimal: 83, integer: 40, date: 13 });
+  assert.deepEqual(counts, { string: 148, decimal: 83, integer: 40, date: 13 });
+  const packing = models.get('packingList');
+  const { sql: packingQuery } = sql(real.buildListQuery('packingList', {
+    page: 1, limit: 5, ORDERNO: 'ORD001',
+  }));
+  for (const name of ['HSNCODE', 'STYLEDESC', 'SCONTENT', 'HSNNO']) {
+    assert.equal(Object.hasOwn(packing.fields, name), false);
+    assert.ok(!packingQuery.includes(`"${name}"`));
+  }
   const fabric = models.get('fabricStatus');
   for (const name of ['DOCDATE1', 'REQRELDT', 'YEDT', 'FET', 'TARELDT']) {
     assert.equal(fabric.fields[name].type, 'string');
